@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Google Signup Site</title>
+</head>
+<body>
+    <h1>Welcome to Simple Site</h1>
+    <button id="google-signup">Google se Sign Up/Login Karo</button>
+    <div id="user-info"></div>
+
+    <script type="module">
+        // Imports: App, Analytics, aur Auth
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-app.js";  // Latest stable version
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-analytics.js";
+        import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-auth.js";
+
+        // Aapka Firebase Config (corrected from earlier input)
+        const firebaseConfig = {
+            apiKey: "AIzaSyB_jCNU2M501uMLkmxfPmxhYVPBogivauA",
+            authDomain: "sinup-5ec4e.firebaseapp.com",
+            projectId: "sinup-5ec4e",
+            storageBucket: "sinup-5ec4e.firebasestorage.app",
+            messagingSenderId: "631518732688",
+            appId: "1:631518732688:web:9a321262a439fee86cd315",
+            measurementId: "G-CJRKV4L5BS"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        const auth = getAuth(app);
+
+        // Google Provider
+        const provider = new GoogleAuthProvider();
+
+        // Sign-up button event
+        document.getElementById('google-signup').addEventListener('click', () => {
+            signInWithPopup(auth, provider)
+                .then((result) => {
+                    const user = result.user;
+                    document.getElementById('user-info').innerHTML = `Welcome, ${user.displayName}! Email: ${user.email}`;
+                    console.log('Signed in:', user);
+                })
+                .catch((error) => {
+                    console.error('Error:', error);
+                    document.getElementById('user-info').innerHTML = `Error: ${error.message}`;
+                });
+        });
+
+        // Check if already logged in
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                document.getElementById('user-info').innerHTML = `Already logged in: ${user.displayName}`;
+            } else {
+                document.getElementById('user-info').innerHTML = 'Please sign up/login.';
+            }
+        });
+    </script>
+</body>
+</html>
